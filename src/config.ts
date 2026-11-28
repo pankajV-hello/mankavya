@@ -33,14 +33,14 @@ export const PRICING = {
 export const LANGUAGES = [
   { code: 'hi', label: 'हिन्दी', labelEn: 'Hindi', script: 'Devanagari', active: true },
   { code: 'en', label: 'English', labelEn: 'English', script: 'Latin', active: true },
-  { code: 'bn', label: 'বাংলা', labelEn: 'Bengali', script: 'Bengali', active: false },
-  { code: 'mr', label: 'मराठी', labelEn: 'Marathi', script: 'Devanagari', active: false },
-  { code: 'gu', label: 'ગુજરાતી', labelEn: 'Gujarati', script: 'Gujarati', active: false },
-  { code: 'pa', label: 'ਪੰਜਾਬੀ', labelEn: 'Punjabi', script: 'Gurmukhi', active: false },
-  { code: 'ta', label: 'தமிழ்', labelEn: 'Tamil', script: 'Tamil', active: false },
-  { code: 'te', label: 'తెలుగు', labelEn: 'Telugu', script: 'Telugu', active: false },
-  { code: 'kn', label: 'ಕನ್ನಡ', labelEn: 'Kannada', script: 'Kannada', active: false },
-  { code: 'ml', label: 'മലയാളം', labelEn: 'Malayalam', script: 'Malayalam', active: false },
+  { code: 'bn', label: 'বাংলা', labelEn: 'Bengali', script: 'Bengali', active: true },
+  { code: 'mr', label: 'मराठी', labelEn: 'Marathi', script: 'Devanagari', active: true },
+  { code: 'gu', label: 'ગુજરાતી', labelEn: 'Gujarati', script: 'Gujarati', active: true },
+  { code: 'pa', label: 'ਪੰਜਾਬੀ', labelEn: 'Punjabi', script: 'Gurmukhi', active: true },
+  { code: 'ta', label: 'தமிழ்', labelEn: 'Tamil', script: 'Tamil', active: true },
+  { code: 'te', label: 'తెలుగు', labelEn: 'Telugu', script: 'Telugu', active: true },
+  { code: 'kn', label: 'ಕನ್ನಡ', labelEn: 'Kannada', script: 'Kannada', active: true },
+  { code: 'ml', label: 'മലയാളം', labelEn: 'Malayalam', script: 'Malayalam', active: true },
 ] as const
 
 export const POEM_STATUSES = [

@@ -43,8 +43,58 @@
     word-break: break-word;
   }
 
-  .poem-text-hindi {
+  .poem-text-hindi,
+  .poem-text-marathi {
     @apply font-devanagari text-poem-base text-charcoal;
+    white-space: pre-wrap;
+    word-break: break-word;
+  }
+
+  .poem-text-bengali {
+    font-family: 'Noto Serif Bengali', serif;
+    @apply text-poem-base text-charcoal;
+    white-space: pre-wrap;
+    word-break: break-word;
+  }
+
+  .poem-text-gujarati {
+    font-family: 'Noto Serif Gujarati', serif;
+    @apply text-poem-base text-charcoal;
+    white-space: pre-wrap;
+    word-break: break-word;
+  }
+
+  .poem-text-punjabi {
+    font-family: 'Noto Serif Gurmukhi', serif;
+    @apply text-poem-base text-charcoal;
+    white-space: pre-wrap;
+    word-break: break-word;
+  }
+
+  .poem-text-tamil {
+    font-family: 'Noto Serif Tamil', serif;
+    @apply text-poem-base text-charcoal;
+    white-space: pre-wrap;
+    word-break: break-word;
+  }
+
+  .poem-text-telugu {
+    font-family: 'Noto Serif Telugu', serif;
+    @apply text-poem-base text-charcoal;
+    white-space: pre-wrap;
+    word-break: break-word;
+  }
+
+  .poem-text-kannada {
+    font-family: 'Noto Serif Kannada', serif;
+    @apply text-poem-base text-charcoal;
+    white-space: pre-wrap;
+    word-break: break-word;
+  }
+
+  .poem-text-malayalam {
+    font-family: 'Noto Serif Malayalam', serif;
+    @apply text-poem-base text-charcoal;
     white-space: pre-wrap;
     word-break: break-word;
   }

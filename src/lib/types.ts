@@ -114,3 +114,19 @@ export interface ApiError {
   message: string
   field?: string
 }
+
+/** Returns the CSS class for displaying poem text in the correct script. */
+export function poemFontClass(languageCode: string): string {
+  const map: Record<string, string> = {
+    hi: 'poem-text-hindi',
+    mr: 'poem-text-marathi',
+    bn: 'poem-text-bengali',
+    gu: 'poem-text-gujarati',
+    pa: 'poem-text-punjabi',
+    ta: 'poem-text-tamil',
+    te: 'poem-text-telugu',
+    kn: 'poem-text-kannada',
+    ml: 'poem-text-malayalam',
+  }
+  return map[languageCode] ?? 'poem-text'
+}
