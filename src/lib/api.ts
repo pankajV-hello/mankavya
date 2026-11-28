@@ -31,9 +31,9 @@ export const api = {
 
   // Poems
   getPoems:      ()             => request('/poems'),
-  createPoem:    (data: object) => request('/poems',       { method: 'POST', body: JSON.stringify(data) }),
+  createPoem:    (data: object) => request<{poem: unknown}>('/poems', { method: 'POST', body: JSON.stringify(data) }).then(r => r.poem),
   getPoem:       (id: string)   => request(`/poems/${id}`),
-  updatePoem:    (id: string, data: object) => request(`/poems/${id}`, { method: 'PUT', body: JSON.stringify(data) }),
+  updatePoem:    (id: string, data: object) => request<{poem: unknown}>(`/poems/${id}`, { method: 'PUT', body: JSON.stringify(data) }).then(r => r.poem),
   deletePoem:    (id: string)   => request(`/poems/${id}`, { method: 'DELETE' }),
   submitPoem:    (id: string)   => request(`/poems/${id}/submit`, { method: 'POST' }),
   getPoemVersions: (id: string) => request(`/poems/${id}/versions`),
