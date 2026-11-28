@@ -11,6 +11,19 @@ const SPEECH_LOCALES: Record<string, string> = {
   gu: 'gu-IN', pa: 'pa-IN', ta: 'ta-IN', te: 'te-IN', kn: 'kn-IN', ml: 'ml-IN',
 }
 
+// Minimal Web Speech API typings (SpeechRecognition absent from some TS DOM lib versions)
+interface SRResultItem { readonly transcript: string }
+interface SRResult { readonly isFinal: boolean; readonly 0: SRResultItem }
+interface SRResultList { readonly length: number; readonly [i: number]: SRResult }
+interface SREvent extends Event { readonly resultIndex: number; readonly results: SRResultList }
+interface SRec {
+  lang: string; continuous: boolean; interimResults: boolean
+  onresult: ((e: SREvent) => void) | null
+  onend: (() => void) | null
+  onerror: ((e: Event) => void) | null
+  start(): void; stop(): void
+}
+
 type SpeechState = 'idle' | 'listening' | 'unsupported'
 
 interface Props {
@@ -40,7 +53,7 @@ export default function PoemEditor({ poem, onSave, autoSaveIntervalMs = 30_000 }
     ('SpeechRecognition' in window || 'webkitSpeechRecognition' in window) ? 'idle' : 'unsupported'
   )
   const [interimText, setInterimText] = useState('')
-  const recognizerRef = useRef<SpeechRecognition | null>(null)
+  const recognizerRef = useRef<SRec | null>(null)
   const contentRef    = useRef(content)
 
   const isDevanagari = language === 'hi' || language === 'mr'
@@ -50,15 +63,14 @@ export default function PoemEditor({ poem, onSave, autoSaveIntervalMs = 30_000 }
   useEffect(() => { contentRef.current = content }, [content])
 
   function startListening() {
-    type SRCtor = new () => SpeechRecognition
-    const SR = (window as unknown as { SpeechRecognition?: SRCtor; webkitSpeechRecognition?: SRCtor }).SpeechRecognition
-      || (window as unknown as { webkitSpeechRecognition?: SRCtor }).webkitSpeechRecognition
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any
+    const SR = (window as any).SpeechRecognition || (window as any).webkitSpeechRecognition as (new () => SRec) | undefined
     if (!SR) return
-    const rec = new SR()
+    const rec: SRec = new SR()
     rec.lang = SPEECH_LOCALES[language] ?? 'hi-IN'
     rec.continuous = true
     rec.interimResults = true
-    rec.onresult = (e: SpeechRecognitionEvent) => {
+    rec.onresult = (e: SREvent) => {
       let interim = '', final = ''
       for (let i = e.resultIndex; i < e.results.length; i++) {
         const t = e.results[i][0].transcript
