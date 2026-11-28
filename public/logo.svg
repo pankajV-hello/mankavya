@@ -1,10 +1,27 @@
-<svg width="140" height="40" viewBox="0 0 140 40" fill="none" xmlns="http://www.w3.org/2000/svg">
-  <!-- Mark: rounded rect with म -->
-  <rect width="40" height="40" rx="7" fill="#7C2D35"/>
-  <text x="20" y="27" dominant-baseline="middle" text-anchor="middle"
-        font-family="Noto Serif Devanagari, serif" font-size="21" font-weight="600" fill="white">म</text>
-  <!-- Wordmark: ManKavya -->
-  <text x="52" y="15" font-family="'Playfair Display', Georgia, serif" font-size="15" font-weight="600" fill="#7C2D35" letter-spacing="-0.2">ManKavya</text>
-  <!-- Hindi subtitle -->
-  <text x="52" y="30" font-family="'Noto Serif Devanagari', serif" font-size="10" font-weight="400" fill="#6B6560" letter-spacing="1">मन काव्य</text>
+<svg width="160" height="44" viewBox="0 0 160 44" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <!-- Enso mark: organic open brushstroke circle, opens at upper-right -->
+  <path d="M 22 5 A 17 17 0 1 1 35.5 11"
+        stroke="#C5973C" stroke-width="2.6" stroke-linecap="round" fill="none"/>
+
+  <!-- M-wave inside enso: left upstroke (thin), left downstroke (thick), right upstroke (thin), right downstroke (thick) -->
+  <path d="M 8 32 C 8.5 32 8.5 20 13.5 20" stroke="#C5973C" stroke-width="1.1" stroke-linecap="round" fill="none"/>
+  <path d="M 13.5 20 C 17 20 17.5 27 22 27"  stroke="#C5973C" stroke-width="2.7" stroke-linecap="round" fill="none"/>
+  <path d="M 22 27 C 26.5 27 27 20 30.5 20"  stroke="#C5973C" stroke-width="1.1" stroke-linecap="round" fill="none"/>
+  <path d="M 30.5 20 C 35.5 20 35.5 32 36 32" stroke="#C5973C" stroke-width="2.7" stroke-linecap="round" fill="none"/>
+
+  <!-- Bindu: anusvar dot above left peak -->
+  <circle cx="13.5" cy="15.5" r="2.2" fill="#C5973C"/>
+
+  <!-- Baseline: subtle ground line -->
+  <line x1="8" y1="32" x2="36" y2="32" stroke="#C5973C" stroke-width="0.7" stroke-linecap="round" opacity="0.3"/>
+
+  <!-- Wordmark: "Man" regular + "Kavya" italic -->
+  <text x="48" y="21" font-family="'Cormorant Garamond', 'Cormorant', Georgia, serif"
+        font-size="19" font-weight="300" letter-spacing="0.04em" fill="#1A1247">Man</text>
+  <text x="79" y="21" font-family="'Cormorant Garamond', 'Cormorant', Georgia, serif"
+        font-size="19" font-weight="300" font-style="italic" letter-spacing="0.03em" fill="#1A1247">Kavya</text>
+
+  <!-- Domain line -->
+  <text x="48" y="34" font-family="'Jost', 'Inter', system-ui, sans-serif"
+        font-size="7.5" font-weight="300" letter-spacing="0.22em" fill="#9A8D7B">mankavya.com</text>
 </svg>

@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Lora:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Inter:wght@300;400;500;600&family=Noto+Serif+Devanagari:wght@400;500;600;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Cormorant+SC:wght@300;400&family=Jost:wght@300;400;500;600&family=Noto+Serif+Devanagari:wght@400;500;600;700&display=swap');
 
 @tailwind base;
 @tailwind components;
@@ -6,13 +6,13 @@
 
 @layer base {
   :root {
-    --color-ivory: #FDFAF4;
-    --color-parchment: #F7F2E8;
-    --color-parchment-border: #E5DDD0;
-    --color-charcoal: #1C1917;
-    --color-burgundy: #7C2D35;
-    --color-terra: #C17D52;
-    --color-muted: #6B6560;
+    --color-ivory: #F8F4ED;
+    --color-parchment: #F0EBE2;
+    --color-parchment-border: #DDD4C5;
+    --color-charcoal: #1A1247;
+    --color-burgundy: #C5973C;
+    --color-terra: #9A8D7B;
+    --color-muted: #9A8D7B;
   }
 
   html {
@@ -103,8 +103,8 @@
   .paper-bg {
     background-color: var(--color-ivory);
     background-image:
-      radial-gradient(ellipse at 20% 50%, rgba(193, 125, 82, 0.03) 0%, transparent 50%),
-      radial-gradient(ellipse at 80% 20%, rgba(124, 45, 53, 0.03) 0%, transparent 50%);
+      radial-gradient(ellipse at 20% 50%, rgba(197, 151, 60, 0.04) 0%, transparent 50%),
+      radial-gradient(ellipse at 80% 20%, rgba(26, 18, 71, 0.03) 0%, transparent 50%);
   }
 
   /* ───────────────────────── Buttons ────────────────────────────── */
@@ -212,7 +212,7 @@
            resize-none focus:outline-none;
     white-space: pre-wrap;
     line-height: 2.4;
-    caret-color: #7C2D35;
+    caret-color: #C5973C;
   }
 
   .poem-editor-hindi {
