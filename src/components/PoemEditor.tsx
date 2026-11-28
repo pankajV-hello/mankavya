@@ -40,7 +40,7 @@ export default function PoemEditor({ poem, onSave, autoSaveIntervalMs = 30_000 }
     ('SpeechRecognition' in window || 'webkitSpeechRecognition' in window) ? 'idle' : 'unsupported'
   )
   const [interimText, setInterimText] = useState('')
-  const recognizerRef = useRef<InstanceType<typeof SpeechRecognition> | null>(null)
+  const recognizerRef = useRef<SpeechRecognition | null>(null)
   const contentRef    = useRef(content)
 
   const isDevanagari = language === 'hi' || language === 'mr'
@@ -50,8 +50,9 @@ export default function PoemEditor({ poem, onSave, autoSaveIntervalMs = 30_000 }
   useEffect(() => { contentRef.current = content }, [content])
 
   function startListening() {
-    const SR = (window as unknown as { SpeechRecognition?: typeof SpeechRecognition; webkitSpeechRecognition?: typeof SpeechRecognition }).SpeechRecognition
-      || (window as unknown as { webkitSpeechRecognition?: typeof SpeechRecognition }).webkitSpeechRecognition
+    type SRCtor = new () => SpeechRecognition
+    const SR = (window as unknown as { SpeechRecognition?: SRCtor; webkitSpeechRecognition?: SRCtor }).SpeechRecognition
+      || (window as unknown as { webkitSpeechRecognition?: SRCtor }).webkitSpeechRecognition
     if (!SR) return
     const rec = new SR()
     rec.lang = SPEECH_LOCALES[language] ?? 'hi-IN'
