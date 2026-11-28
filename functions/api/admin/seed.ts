@@ -7,7 +7,7 @@ export const onRequestPost: PagesFunction<Env> = async ({ request, env }) => {
     return new Response(JSON.stringify({ error: 'Unauthorized' }), { status: 401 })
   }
   await env.DB.prepare(
-    "UPDATE users SET role = 'admin', email_verified = 1 WHERE email = ?"
+    "UPDATE users SET role = 'admin', is_verified = 1 WHERE email = ?"
   ).bind(email).run()
   const user = await env.DB.prepare('SELECT id, username, role FROM users WHERE email = ?').bind(email).first()
   return new Response(JSON.stringify({ ok: true, user }), { headers: { 'Content-Type': 'application/json' } })

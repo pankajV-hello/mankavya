@@ -6,7 +6,7 @@ import { LANGUAGES } from '../config'
 
 interface Poet {
   username: string; full_name: string; pen_name: string | null; bio: string | null;
-  preferred_language: string; created_at: string
+  preferred_language: string; is_public: number; created_at: string
 }
 interface PoemSummary {
   id: string; title: string; language: string; genre: string | null;

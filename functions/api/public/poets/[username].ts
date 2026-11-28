@@ -5,11 +5,11 @@ export const onRequestGet: PagesFunction<Env> = async ({ params, env }) => {
   const username = String(params.username)
 
   const poet = await env.DB.prepare(`
-    SELECT id, username, full_name, pen_name, bio, preferred_language, profile_visibility,
+    SELECT id, username, full_name, pen_name, bio, preferred_language, is_public,
            created_at
     FROM users
     WHERE username = ? AND is_active = 1 AND deleted_at IS NULL
-      AND profile_visibility = 'public'
+      AND is_public = 1
   `).bind(username).first()
 
   if (!poet) return err('Poet not found', 404)
