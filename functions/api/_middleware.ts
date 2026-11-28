@@ -83,16 +83,19 @@ export async function getSessionUser(request: Request, db: D1Database): Promise<
   return session ? { id: session.user_id, role: session.role } : null
 }
 
-export function requireAuth(handler: (req: Request, env: Env, ctx: ExecutionContext, user: { id: string; role: string }) => Promise<Response>) {
-  return async (req: Request, env: Env, ctx: ExecutionContext): Promise<Response> => {
-    if (req.method === 'OPTIONS') return new Response(null, { headers: CORS_HEADERS })
-    const user = await getSessionUser(req, env.DB)
+type AuthHandler = (req: Request, env: Env, ctx: ExecutionContext, user: { id: string; role: string }) => Promise<Response>
+
+export function requireAuth(handler: AuthHandler): PagesFunction<Env> {
+  return async (context) => {
+    const { request, env } = context
+    if (request.method === 'OPTIONS') return new Response(null, { headers: CORS_HEADERS })
+    const user = await getSessionUser(request, env.DB)
     if (!user) return err('Authentication required', 401)
-    return handler(req, env, ctx, user)
+    return handler(request, env, context as unknown as ExecutionContext, user)
   }
 }
 
-export function requireAdmin(handler: (req: Request, env: Env, ctx: ExecutionContext, user: { id: string; role: string }) => Promise<Response>) {
+export function requireAdmin(handler: AuthHandler): PagesFunction<Env> {
   return requireAuth(async (req, env, ctx, user) => {
     if (!['admin', 'editor'].includes(user.role)) return err('Forbidden', 403)
     return handler(req, env, ctx, user)

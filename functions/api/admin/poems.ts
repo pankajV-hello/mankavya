@@ -15,4 +15,4 @@ export const onRequestGet: PagesFunction<Env> = requireAdmin(async (request, env
     : await env.DB.prepare(query).all()
 
   return json({ poems: rows.results })
-}) as PagesFunction<Env>
+})

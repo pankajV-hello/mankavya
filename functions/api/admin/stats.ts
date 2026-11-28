@@ -26,4 +26,4 @@ export const onRequestGet: PagesFunction<Env> = requireAdmin(async (_request, en
     approvedPoems:    poems?.approved ?? 0,
     currentCycle:     cycle ?? null,
   })
-}) as PagesFunction<Env>
+})

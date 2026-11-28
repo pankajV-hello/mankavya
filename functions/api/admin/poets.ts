@@ -13,4 +13,4 @@ export const onRequestGet: PagesFunction<Env> = requireAdmin(async (_request, en
   `).all()
 
   return json({ poets: poets.results })
-}) as PagesFunction<Env>
+})

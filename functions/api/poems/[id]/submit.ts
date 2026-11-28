@@ -28,4 +28,4 @@ export const onRequestPost: PagesFunction<Env> = requireAuth(async (request, env
   })
 
   return json({ message: 'Poem submitted successfully', status: newStatus })
-}) as PagesFunction<Env>
+})

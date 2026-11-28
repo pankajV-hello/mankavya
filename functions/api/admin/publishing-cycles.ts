@@ -27,4 +27,4 @@ export const onRequest: PagesFunction<Env> = requireAdmin(async (request, env, _
   }
 
   return err('Method not allowed', 405)
-}) as PagesFunction<Env>
+})

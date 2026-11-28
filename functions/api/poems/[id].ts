@@ -71,4 +71,4 @@ export const onRequest: PagesFunction<Env> = requireAuth(async (request, env, ct
   }
 
   return err('Method not allowed', 405)
-}) as PagesFunction<Env>
+})

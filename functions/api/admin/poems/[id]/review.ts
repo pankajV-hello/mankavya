@@ -1,4 +1,4 @@
-import { json, err, nanoid, requireAdmin, auditLog, type Env } from '../../../../_middleware'
+import { json, err, nanoid, requireAdmin, auditLog, type Env } from '../../../_middleware'
 
 const VALID_STATUSES = ['initial_review','feedback_required','revised','editorial_approval','anthology_selection','published']
 
@@ -41,4 +41,4 @@ export const onRequestPost: PagesFunction<Env> = requireAdmin(async (request, en
 
   const updated = await env.DB.prepare('SELECT * FROM poems WHERE id = ?').bind(id).first()
   return json({ poem: updated })
-}) as PagesFunction<Env>
+})
