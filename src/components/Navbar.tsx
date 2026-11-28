@@ -33,6 +33,11 @@ export default function Navbar() {
               alt={`${BRAND.name} — ${BRAND.nameHindi}`}
               className="h-9 w-auto"
               style={{ maxWidth: 160 }}
+              onError={(e) => {
+                const img = e.target as HTMLImageElement
+                img.style.display = 'none'
+                img.insertAdjacentHTML('afterend', `<span class="font-display text-xl text-burgundy">${BRAND.name}</span>`)
+              }}
             />
           </Link>
 

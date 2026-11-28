@@ -9,8 +9,13 @@ export default function Footer() {
           {/* Brand */}
           <div className="sm:col-span-2 lg:col-span-1">
             <div className="mb-4">
-              <span className="font-display text-2xl text-burgundy">{BRAND.name}</span>
-              <p className="font-devanagari text-sm text-muted mt-0.5">{BRAND.nameHindi}</p>
+              <img
+                src="/logo.svg"
+                alt={`${BRAND.name} — ${BRAND.nameHindi}`}
+                className="h-10 w-auto"
+                style={{ maxWidth: 160 }}
+                onError={(e) => { (e.target as HTMLImageElement).style.display = 'none' }}
+              />
             </div>
             <p className="font-sans text-sm text-muted leading-relaxed max-w-xs">
               A home for poets who have never been published. Write, preserve and share your poetry with the world.
