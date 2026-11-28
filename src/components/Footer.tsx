@@ -1,5 +1,6 @@
 import { Link } from 'react-router-dom'
 import { BRAND } from '../config'
+import Logo from './Logo'
 
 export default function Footer() {
   return (
@@ -9,13 +10,7 @@ export default function Footer() {
           {/* Brand */}
           <div className="sm:col-span-2 lg:col-span-1">
             <div className="mb-4">
-              <img
-                src="/logo.svg"
-                alt={`${BRAND.name} — ${BRAND.nameHindi}`}
-                className="h-10 w-auto"
-                style={{ maxWidth: 160 }}
-                onError={(e) => { (e.target as HTMLImageElement).style.display = 'none' }}
-              />
+              <Logo size="sm" />
             </div>
             <p className="font-sans text-sm text-muted leading-relaxed max-w-xs">
               A home for poets who have never been published. Write, preserve and share your poetry with the world.

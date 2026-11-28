@@ -3,6 +3,7 @@ import { Link, NavLink, useNavigate } from 'react-router-dom'
 import { Menu, X, PenLine, ChevronDown, LogOut, LayoutDashboard, User } from 'lucide-react'
 import { BRAND } from '../config'
 import { useAuth } from '../contexts/AuthContext'
+import Logo from './Logo'
 
 export default function Navbar() {
   const { user, logout } = useAuth()
@@ -27,18 +28,8 @@ export default function Navbar() {
       <nav className="section-container">
         <div className="flex items-center justify-between h-16">
           {/* Brand */}
-          <Link to="/" className="flex items-center group" onClick={() => setOpen(false)}>
-            <img
-              src="/logo.svg"
-              alt={`${BRAND.name} — ${BRAND.nameHindi}`}
-              className="h-9 w-auto"
-              style={{ maxWidth: 160 }}
-              onError={(e) => {
-                const img = e.target as HTMLImageElement
-                img.style.display = 'none'
-                img.insertAdjacentHTML('afterend', `<span class="font-display text-xl text-burgundy">${BRAND.name}</span>`)
-              }}
-            />
+          <Link to="/" onClick={() => setOpen(false)} aria-label={`${BRAND.name} — home`}>
+            <Logo size="sm" />
           </Link>
 
           {/* Desktop nav */}
