@@ -16,7 +16,7 @@ bucket_name = "mankavya-assets"
 # ─── Environment variables ─────────────────────────────────────────
 [vars]
 SITE_URL     = "https://www.mankavya.com"
-ADMIN_EMAIL  = "verma_pankaj@yahoo.com"
+ADMIN_EMAIL  = "hello@mankavya.com"
 
 # Secrets (set via CLI, never commit):
 # wrangler secret put SESSION_SECRET
