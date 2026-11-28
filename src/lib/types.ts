@@ -69,11 +69,11 @@ export interface PublishingCycle {
   id: string
   title: string
   theme?: string
-  submissionOpensAt: string
-  submissionClosesAt: string
-  publicationDate?: string
+  submission_opens_at: string
+  submission_closes_at: string
+  publication_date?: string
   status: 'upcoming' | 'open' | 'reviewing' | 'closed' | 'published'
-  createdAt: string
+  created_at: string
 }
 
 export interface Anthology {

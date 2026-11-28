@@ -102,11 +102,11 @@ export default function AdminDashboard() {
             <div className="grid sm:grid-cols-2 gap-3 mt-3">
               <div>
                 <p className="font-sans text-xs text-muted">Submissions Open</p>
-                <p className="font-sans text-sm text-charcoal">{new Date((stats.currentCycle as unknown as Record<string, string>).submission_opens_at).toLocaleDateString('en-IN', { day: 'numeric', month: 'long', year: 'numeric' })}</p>
+                <p className="font-sans text-sm text-charcoal">{new Date(stats.currentCycle.submission_opens_at).toLocaleDateString('en-IN', { day: 'numeric', month: 'long', year: 'numeric' })}</p>
               </div>
               <div>
                 <p className="font-sans text-xs text-muted">Submissions Close</p>
-                <p className="font-sans text-sm text-charcoal">{new Date((stats.currentCycle as unknown as Record<string, string>).submission_closes_at).toLocaleDateString('en-IN', { day: 'numeric', month: 'long', year: 'numeric' })}</p>
+                <p className="font-sans text-sm text-charcoal">{new Date(stats.currentCycle.submission_closes_at).toLocaleDateString('en-IN', { day: 'numeric', month: 'long', year: 'numeric' })}</p>
               </div>
             </div>
           </div>
