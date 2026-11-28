@@ -12,6 +12,8 @@ import Anthologies   from './pages/Anthologies'
 import Royalties     from './pages/Royalties'
 import Contact       from './pages/Contact'
 import PublicPoetry  from './pages/PublicPoetry'
+import PublicPoem    from './pages/PublicPoem'
+import PublicPoetProfile from './pages/PublicPoetProfile'
 import { PrivacyPolicy, TermsAndConditions, CopyrightPolicy } from './pages/Legal'
 
 // Auth
@@ -67,6 +69,8 @@ export default function App() {
             <Route path="/how-it-works"   element={<HowItWorks />} />
             <Route path="/faq"            element={<FAQ />} />
             <Route path="/poetry"         element={<PublicPoetry />} />
+            <Route path="/poetry/:id"     element={<PublicPoem />} />
+            <Route path="/@:username"     element={<PublicPoetProfile />} />
             <Route path="/privacy"        element={<PrivacyPolicy />} />
             <Route path="/terms"          element={<TermsAndConditions />} />
             <Route path="/copyright"      element={<CopyrightPolicy />} />

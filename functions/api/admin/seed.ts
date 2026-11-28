@@ -1,6 +1,5 @@
 // Temporary: one-shot admin seeder — remove after use
-import type { PagesFunction } from '@cloudflare/workers-types'
-import type { Env } from '../../../src/lib/types'
+import { type Env } from '../_middleware'
 
 export const onRequestPost: PagesFunction<Env> = async ({ request, env }) => {
   const { secret, email } = await request.json() as { secret: string; email: string }

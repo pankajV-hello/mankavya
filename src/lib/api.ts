@@ -52,6 +52,7 @@ export const api = {
     const qs = params ? '?' + new URLSearchParams(params).toString() : ''
     return request(`/public/poems${qs}`)
   },
+  getPublicPoem:    (id: string)       => request(`/public/poems/${id}`),
   getPublishedPoet: (username: string) => request(`/public/poets/${username}`),
   getAnthologies:   ()                 => request('/public/anthologies'),
 

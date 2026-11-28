@@ -1,9 +1,17 @@
 import { useState, useCallback, useRef, useEffect } from 'react'
-import { Save, Clock, Languages, Info } from 'lucide-react'
+import { Save, Clock, Languages, Info, Mic, MicOff, Square } from 'lucide-react'
 import { LANGUAGES, POEM_STATUSES } from '../config'
 import { poemFontClass } from '../lib/types'
 import type { Poem } from '../lib/types'
 import { api } from '../lib/api'
+
+// BCP-47 locale per ManKavya language code
+const SPEECH_LOCALES: Record<string, string> = {
+  hi: 'hi-IN', en: 'en-IN', bn: 'bn-IN', mr: 'mr-IN',
+  gu: 'gu-IN', pa: 'pa-IN', ta: 'ta-IN', te: 'te-IN', kn: 'kn-IN', ml: 'ml-IN',
+}
+
+type SpeechState = 'idle' | 'listening' | 'unsupported'
 
 interface Props {
   poem?: Poem
@@ -27,8 +35,57 @@ export default function PoemEditor({ poem, onSave, autoSaveIntervalMs = 30_000 }
   const poemIdRef    = useRef<string | null>(poem?.id ?? null)
   const isDirty      = useRef(false)
 
+  // Speech-to-text
+  const [speechState, setSpeechState] = useState<SpeechState>(() =>
+    ('SpeechRecognition' in window || 'webkitSpeechRecognition' in window) ? 'idle' : 'unsupported'
+  )
+  const [interimText, setInterimText] = useState('')
+  const recognizerRef = useRef<InstanceType<typeof SpeechRecognition> | null>(null)
+  const contentRef    = useRef(content)
+
   const isDevanagari = language === 'hi' || language === 'mr'
   const fontClass = poemFontClass(language)
+
+  // Keep ref in sync for speech handler closure
+  useEffect(() => { contentRef.current = content }, [content])
+
+  function startListening() {
+    const SR = (window as unknown as { SpeechRecognition?: typeof SpeechRecognition; webkitSpeechRecognition?: typeof SpeechRecognition }).SpeechRecognition
+      || (window as unknown as { webkitSpeechRecognition?: typeof SpeechRecognition }).webkitSpeechRecognition
+    if (!SR) return
+    const rec = new SR()
+    rec.lang = SPEECH_LOCALES[language] ?? 'hi-IN'
+    rec.continuous = true
+    rec.interimResults = true
+    rec.onresult = (e: SpeechRecognitionEvent) => {
+      let interim = '', final = ''
+      for (let i = e.resultIndex; i < e.results.length; i++) {
+        const t = e.results[i][0].transcript
+        if (e.results[i].isFinal) final += t
+        else interim += t
+      }
+      setInterimText(interim)
+      if (final) {
+        const sep = contentRef.current.endsWith('\n') || contentRef.current === '' ? '' : '\n'
+        const updated = contentRef.current + sep + final
+        setContent(updated)
+        isDirty.current = true
+        setSaveState('idle')
+      }
+    }
+    rec.onend = () => { setSpeechState('idle'); setInterimText('') }
+    rec.onerror = () => { setSpeechState('idle'); setInterimText('') }
+    recognizerRef.current = rec
+    rec.start()
+    setSpeechState('listening')
+  }
+
+  function stopListening() {
+    recognizerRef.current?.stop()
+    recognizerRef.current = null
+    setSpeechState('idle')
+    setInterimText('')
+  }
 
   useEffect(() => {
     const lines = content.split('\n')
@@ -135,6 +192,21 @@ export default function PoemEditor({ poem, onSave, autoSaveIntervalMs = 30_000 }
           {statusLabel[saveState]}
         </span>
 
+        {/* Speech-to-text button */}
+        {speechState !== 'unsupported' && (
+          <button
+            onClick={speechState === 'listening' ? stopListening : startListening}
+            title={speechState === 'listening' ? 'Stop recording' : `Dictate in ${LANGUAGES.find(l => l.code === language)?.label ?? language}`}
+            className={`flex items-center gap-1.5 font-sans text-xs font-medium px-3 py-1.5 border transition-colors ${
+              speechState === 'listening'
+                ? 'text-red-600 border-red-300 bg-red-50 hover:bg-red-100 animate-pulse'
+                : 'text-muted border-parchment-border hover:text-charcoal hover:border-charcoal/30'
+            }`}
+          >
+            {speechState === 'listening' ? <><Square size={12} /> Stop</> : <><Mic size={13} /> Dictate</>}
+          </button>
+        )}
+
         {/* Save button */}
         <button
           onClick={() => save(true)}
@@ -168,6 +240,19 @@ export default function PoemEditor({ poem, onSave, autoSaveIntervalMs = 30_000 }
           placeholder={isDevanagari ? 'यहाँ अपनी कविता लिखें…\n\nहर पंक्ति के बाद Enter दबाएँ।' : 'Begin your poem here…\n\nPress Enter at the end of each line.'}
           spellCheck={false}
         />
+        {/* Interim speech text preview */}
+        {interimText && (
+          <p className={`${fontClass} text-muted/60 leading-[2.6] mt-1 italic pointer-events-none`}>
+            {interimText}
+          </p>
+        )}
+        {/* Listening indicator */}
+        {speechState === 'listening' && (
+          <div className="absolute bottom-6 right-0 flex items-center gap-2 px-3 py-1.5 bg-red-50 border border-red-200 text-red-600 font-sans text-xs">
+            <span className="w-2 h-2 rounded-full bg-red-500 animate-pulse" />
+            Listening · {LANGUAGES.find(l => l.code === language)?.label ?? language}
+          </div>
+        )}
       </div>
 
       {/* Editor notes */}

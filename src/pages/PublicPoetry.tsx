@@ -75,36 +75,49 @@ export default function PublicPoetry() {
           </div>
         ) : (
           <div className="max-w-3xl space-y-8">
-            {poems.map(poem => (
+            {poems.map(poem => {
+              const langLabel = LANGUAGES.find(l => l.code === poem.language)
+              const isDevanagari = poem.language === 'hi' || poem.language === 'mr'
+              return (
               <article key={poem.id} className="border-b border-parchment-border pb-8">
                 <div className="mb-4">
-                  <h2 className={`font-display text-xl text-charcoal mb-1 ${poem.language === 'hi' ? 'font-devanagari' : ''}`}>
-                    {poem.title}
-                  </h2>
+                  <Link to={`/poetry/${poem.id}`} className="group">
+                    <h2 className={`font-display text-xl text-charcoal group-hover:text-burgundy transition-colors mb-1 ${isDevanagari ? 'font-devanagari' : ''}`}>
+                      {poem.title}
+                    </h2>
+                  </Link>
                   <p className="font-sans text-sm text-muted">
-                    by <span className="text-charcoal">{poem.pen_name ?? poem.full_name}</span>
-                    {' · '}{poem.language === 'hi' ? 'हिन्दी' : 'English'}
+                    by{' '}
+                    <Link to={`/@${poem.username}`} className="text-charcoal hover:text-burgundy transition-colors">
+                      {poem.pen_name ?? poem.full_name}
+                    </Link>
+                    {langLabel && <> · <span>{langLabel.label}</span></>}
                     {' · '}{poem.line_count} lines
                   </p>
                 </div>
 
-                <div className={`${poem.language === 'hi' ? 'poem-text-hindi' : 'poem-text'} ${!expanded && poem.line_count > 10 ? 'max-h-48 overflow-hidden relative' : ''}`}>
+                <div className={`${isDevanagari ? 'poem-text-hindi' : 'poem-text'} ${expanded !== poem.id && poem.line_count > 8 ? 'max-h-48 overflow-hidden relative' : ''}`}>
                   {poem.content}
-                  {poem.line_count > 10 && expanded !== poem.id && (
+                  {poem.line_count > 8 && expanded !== poem.id && (
                     <div className="absolute bottom-0 left-0 right-0 h-16 bg-gradient-to-t from-ivory to-transparent" />
                   )}
                 </div>
 
-                {poem.line_count > 10 && (
-                  <button
-                    onClick={() => setExpanded(expanded === poem.id ? null : poem.id)}
-                    className="mt-3 font-sans text-xs text-burgundy hover:underline"
-                  >
-                    {expanded === poem.id ? 'Read less' : 'Read the full poem'}
-                  </button>
-                )}
+                <div className="flex items-center gap-4 mt-3">
+                  {poem.line_count > 8 && (
+                    <button
+                      onClick={() => setExpanded(expanded === poem.id ? null : poem.id)}
+                      className="font-sans text-xs text-burgundy hover:underline"
+                    >
+                      {expanded === poem.id ? 'Show less' : 'Read in full'}
+                    </button>
+                  )}
+                  <Link to={`/poetry/${poem.id}`} className="font-sans text-xs text-muted hover:text-burgundy transition-colors">
+                    Open poem page →
+                  </Link>
+                </div>
               </article>
-            ))}
+            )})}
           </div>
         )}
       </section>
