@@ -2,6 +2,20 @@ import { Link } from 'react-router-dom'
 import { ArrowRight, BookOpen, PenLine, Users, Award, TrendingUp, Quote } from 'lucide-react'
 import { BRAND, LANGUAGES, PUBLISHING } from '../config'
 
+function scriptFont(script: string): string {
+  const map: Record<string, string> = {
+    'Devanagari': "'Noto Serif Devanagari', serif",
+    'Bengali':    "'Noto Serif Bengali', serif",
+    'Gujarati':   "'Noto Serif Gujarati', serif",
+    'Gurmukhi':   "'Noto Serif Gurmukhi', serif",
+    'Tamil':      "'Noto Serif Tamil', serif",
+    'Telugu':     "'Noto Serif Telugu', serif",
+    'Kannada':    "'Noto Serif Kannada', serif",
+    'Malayalam':  "'Noto Serif Malayalam', serif",
+  }
+  return map[script] ?? 'inherit'
+}
+
 const STEPS = [
   { icon: Users,      num: '01', title: 'Join the Community',       desc: 'Create your free poet account and find a home for your words.' },
   { icon: PenLine,    num: '02', title: 'Write & Preserve',          desc: 'Write in Hindi, English or any Indian language. Your work stays private until you choose otherwise.' },
@@ -202,7 +216,7 @@ export default function Home() {
           </p>
           <h2 className="section-title mb-4">Write in the language your heart speaks</h2>
           <p className="font-sans text-muted max-w-xl mx-auto leading-relaxed">
-            Initially supporting Hindi and English, with a roadmap to embrace all major Indian languages.
+            Write in Hindi, English, Bengali, Marathi, Gujarati, Punjabi, Tamil, Telugu, Kannada or Malayalam — every script rendered beautifully.
           </p>
         </div>
 
@@ -210,18 +224,11 @@ export default function Home() {
           {LANGUAGES.map(lang => (
             <div
               key={lang.code}
-              className={`px-5 py-3 border font-sans text-sm transition-all duration-200 ${
-                lang.active
-                  ? 'border-burgundy/30 bg-burgundy/5 text-charcoal hover:bg-burgundy/10 cursor-pointer'
-                  : 'border-parchment-border text-muted/40 cursor-not-allowed'
-              }`}
+              className="px-5 py-3 border border-burgundy/30 bg-burgundy/5 text-charcoal hover:bg-burgundy/10 cursor-pointer font-sans text-sm transition-all duration-200"
             >
-              <span className={lang.script === 'Devanagari' || (lang.code as string) === 'hi' ? 'font-devanagari' : ''}>
+              <span style={{ fontFamily: scriptFont(lang.script) }}>
                 {lang.label}
               </span>
-              {!lang.active && (
-                <span className="ml-2 text-xs text-muted/40">Coming soon</span>
-              )}
             </div>
           ))}
         </div>

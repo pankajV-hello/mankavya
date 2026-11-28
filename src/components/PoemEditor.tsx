@@ -1,6 +1,7 @@
 import { useState, useCallback, useRef, useEffect } from 'react'
 import { Save, Clock, Languages, Info } from 'lucide-react'
 import { LANGUAGES, POEM_STATUSES } from '../config'
+import { poemFontClass } from '../lib/types'
 import type { Poem } from '../lib/types'
 import { api } from '../lib/api'
 
@@ -26,7 +27,8 @@ export default function PoemEditor({ poem, onSave, autoSaveIntervalMs = 30_000 }
   const poemIdRef    = useRef<string | null>(poem?.id ?? null)
   const isDirty      = useRef(false)
 
-  const isHindi = language === 'hi' || language === 'mr'
+  const isDevanagari = language === 'hi' || language === 'mr'
+  const fontClass = poemFontClass(language)
 
   useEffect(() => {
     const lines = content.split('\n')
@@ -146,12 +148,12 @@ export default function PoemEditor({ poem, onSave, autoSaveIntervalMs = 30_000 }
       <div className="px-6 md:px-10 pt-10 pb-4">
         <input
           className={`w-full bg-transparent border-none outline-none font-display text-2xl md:text-3xl text-charcoal placeholder:text-muted/40 ${
-            isHindi ? 'font-devanagari text-2xl' : ''
+            isDevanagari ? 'font-devanagari text-2xl' : ''
           }`}
           value={title}
           onChange={handleChange(setTitle)}
           onKeyDown={handleKeyDown}
-          placeholder={isHindi ? 'कविता का शीर्षक…' : 'Poem title…'}
+          placeholder={isDevanagari ? 'कविता का शीर्षक…' : 'Poem title…'}
         />
         <div className="border-b border-parchment-border mt-4 mb-2" />
       </div>
@@ -159,15 +161,11 @@ export default function PoemEditor({ poem, onSave, autoSaveIntervalMs = 30_000 }
       {/* Content */}
       <div className="flex-1 px-6 md:px-10 pb-6 relative">
         <textarea
-          className={`w-full h-full min-h-[400px] bg-transparent border-none resize-none focus:outline-none ${
-            isHindi
-              ? 'font-devanagari text-poem-base text-charcoal leading-[2.8]'
-              : 'font-serif text-poem-base text-charcoal leading-[2.4]'
-          }`}
+          className={`w-full h-full min-h-[400px] bg-transparent border-none resize-none focus:outline-none ${fontClass} leading-[2.6]`}
           value={content}
           onChange={handleChange(setContent)}
           onKeyDown={handleKeyDown}
-          placeholder={isHindi ? 'यहाँ अपनी कविता लिखें…\n\nहर पंक्ति के बाद Enter दबाएँ।' : 'Begin your poem here…\n\nPress Enter at the end of each line.'}
+          placeholder={isDevanagari ? 'यहाँ अपनी कविता लिखें…\n\nहर पंक्ति के बाद Enter दबाएँ।' : 'Begin your poem here…\n\nPress Enter at the end of each line.'}
           spellCheck={false}
         />
       </div>
