@@ -1,0 +1,24 @@
+name = "mankavya"
+compatibility_date = "2024-09-23"
+pages_build_output_dir = "dist"
+
+# ─── D1 Database ───────────────────────────────────────────────────
+[[d1_databases]]
+binding      = "DB"
+database_name = "mankavya-db"
+database_id  = "8d7b901b-d29f-4c49-859b-3c79d2c61b73"
+
+# ─── R2 Storage ────────────────────────────────────────────────────
+[[r2_buckets]]
+binding     = "BUCKET"
+bucket_name = "mankavya-assets"
+
+# ─── Environment variables ─────────────────────────────────────────
+[vars]
+SITE_URL     = "https://www.mankavya.com"
+ADMIN_EMAIL  = "verma_pankaj@yahoo.com"
+
+# Secrets (set via CLI, never commit):
+# wrangler secret put SESSION_SECRET
+# wrangler secret put RESEND_API_KEY     (for email, optional)
+# wrangler secret put TURNSTILE_SECRET   (for bot protection, optional)

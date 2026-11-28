@@ -1,0 +1,186 @@
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Lora:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Inter:wght@300;400;500;600&family=Noto+Serif+Devanagari:wght@400;500;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --color-ivory: #FDFAF4;
+    --color-parchment: #F7F2E8;
+    --color-parchment-border: #E5DDD0;
+    --color-charcoal: #1C1917;
+    --color-burgundy: #7C2D35;
+    --color-terra: #C17D52;
+    --color-muted: #6B6560;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-ivory text-charcoal font-sans;
+    font-size: 16px;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-display;
+  }
+
+  ::selection {
+    @apply bg-burgundy/20 text-charcoal;
+  }
+}
+
+@layer components {
+  /* ───────────────────────── Poem display ───────────────────────── */
+  .poem-text {
+    @apply font-serif text-poem-base text-charcoal;
+    white-space: pre-wrap;
+    word-break: break-word;
+  }
+
+  .poem-text-hindi {
+    @apply font-devanagari text-poem-base text-charcoal;
+    white-space: pre-wrap;
+    word-break: break-word;
+  }
+
+  /* ───────────────────────── Paper texture ──────────────────────── */
+  .paper-bg {
+    background-color: var(--color-ivory);
+    background-image:
+      radial-gradient(ellipse at 20% 50%, rgba(193, 125, 82, 0.03) 0%, transparent 50%),
+      radial-gradient(ellipse at 80% 20%, rgba(124, 45, 53, 0.03) 0%, transparent 50%);
+  }
+
+  /* ───────────────────────── Buttons ────────────────────────────── */
+  .btn-primary {
+    @apply inline-flex items-center gap-2 px-6 py-3 bg-burgundy text-ivory font-sans text-sm font-medium
+           rounded-none tracking-wide uppercase hover:bg-burgundy-dark transition-colors duration-200
+           focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-burgundy focus-visible:ring-offset-2;
+  }
+
+  .btn-secondary {
+    @apply inline-flex items-center gap-2 px-6 py-3 border border-charcoal text-charcoal font-sans text-sm font-medium
+           rounded-none tracking-wide uppercase hover:bg-charcoal hover:text-ivory transition-colors duration-200
+           focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-charcoal focus-visible:ring-offset-2;
+  }
+
+  .btn-ghost {
+    @apply inline-flex items-center gap-2 px-4 py-2 text-muted font-sans text-sm font-medium
+           hover:text-charcoal transition-colors duration-200
+           focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-muted focus-visible:ring-offset-2;
+  }
+
+  .btn-danger {
+    @apply inline-flex items-center gap-2 px-6 py-3 bg-red-700 text-white font-sans text-sm font-medium
+           rounded-none tracking-wide uppercase hover:bg-red-800 transition-colors duration-200;
+  }
+
+  /* ───────────────────────── Form elements ──────────────────────── */
+  .input-field {
+    @apply w-full px-4 py-3 bg-parchment border border-parchment-border text-charcoal font-sans text-sm
+           placeholder:text-muted/60 focus:outline-none focus:border-burgundy transition-colors duration-200;
+  }
+
+  .textarea-field {
+    @apply w-full px-4 py-3 bg-parchment border border-parchment-border text-charcoal font-sans text-sm
+           placeholder:text-muted/60 focus:outline-none focus:border-burgundy transition-colors duration-200 resize-none;
+  }
+
+  .select-field {
+    @apply w-full px-4 py-3 bg-parchment border border-parchment-border text-charcoal font-sans text-sm
+           focus:outline-none focus:border-burgundy transition-colors duration-200 appearance-none;
+  }
+
+  .form-label {
+    @apply block text-sm font-medium text-charcoal-light mb-1.5 font-sans;
+  }
+
+  .form-hint {
+    @apply text-xs text-muted mt-1.5 font-sans;
+  }
+
+  .form-error {
+    @apply text-xs text-red-600 mt-1.5 font-sans;
+  }
+
+  /* ───────────────────────── Cards ──────────────────────────────── */
+  .card {
+    @apply bg-parchment border border-parchment-border p-6;
+  }
+
+  .card-sm {
+    @apply bg-parchment border border-parchment-border p-4;
+  }
+
+  /* ───────────────────────── Dividers ───────────────────────────── */
+  .ornamental-divider {
+    @apply flex items-center gap-4 my-8;
+  }
+
+  .ornamental-divider::before,
+  .ornamental-divider::after {
+    content: '';
+    @apply flex-1 border-t border-parchment-border;
+  }
+
+  /* ───────────────────────── Status badges ──────────────────────── */
+  .badge {
+    @apply inline-flex items-center px-2.5 py-0.5 text-xs font-medium font-sans tracking-wide uppercase;
+  }
+
+  .badge-muted     { @apply badge bg-parchment text-muted border border-parchment-border; }
+  .badge-terra     { @apply badge bg-terra/10 text-terra-muted border border-terra/20; }
+  .badge-burgundy  { @apply badge bg-burgundy/10 text-burgundy border border-burgundy/20; }
+  .badge-green     { @apply badge bg-green-50 text-green-700 border border-green-200; }
+
+  /* ───────────────────────── Section layouts ────────────────────── */
+  .section-container {
+    @apply max-w-6xl mx-auto px-4 sm:px-6 lg:px-8;
+  }
+
+  .section-container-sm {
+    @apply max-w-3xl mx-auto px-4 sm:px-6 lg:px-8;
+  }
+
+  .section-title {
+    @apply font-display text-3xl sm:text-4xl text-charcoal leading-tight;
+  }
+
+  .section-subtitle {
+    @apply font-sans text-muted text-lg leading-relaxed;
+  }
+
+  /* ───────────────────────── Poem editor ────────────────────────── */
+  .poem-editor {
+    @apply w-full min-h-[400px] p-6 bg-ivory border-none font-serif text-poem-base text-charcoal
+           resize-none focus:outline-none;
+    white-space: pre-wrap;
+    line-height: 2.4;
+    caret-color: #7C2D35;
+  }
+
+  .poem-editor-hindi {
+    @apply poem-editor font-devanagari;
+  }
+
+  /* ───────────────────────── Nav ────────────────────────────────── */
+  .nav-link {
+    @apply font-sans text-sm text-muted hover:text-charcoal transition-colors duration-200 tracking-wide;
+  }
+
+  .nav-link-active {
+    @apply nav-link text-burgundy;
+  }
+
+  /* ───────────────────────── Scrollbar ──────────────────────────── */
+  ::-webkit-scrollbar { width: 6px; height: 6px; }
+  ::-webkit-scrollbar-track { background: var(--color-parchment); }
+  ::-webkit-scrollbar-thumb { background: var(--color-parchment-border); border-radius: 3px; }
+  ::-webkit-scrollbar-thumb:hover { background: var(--color-muted); }
+}

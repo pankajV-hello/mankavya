@@ -1,0 +1,10 @@
+<svg width="140" height="40" viewBox="0 0 140 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <!-- Mark: rounded rect with म -->
+  <rect width="40" height="40" rx="7" fill="#7C2D35"/>
+  <text x="20" y="27" dominant-baseline="middle" text-anchor="middle"
+        font-family="Noto Serif Devanagari, serif" font-size="21" font-weight="600" fill="white">म</text>
+  <!-- Wordmark: ManKavya -->
+  <text x="52" y="15" font-family="'Playfair Display', Georgia, serif" font-size="15" font-weight="600" fill="#7C2D35" letter-spacing="-0.2">ManKavya</text>
+  <!-- Hindi subtitle -->
+  <text x="52" y="30" font-family="'Noto Serif Devanagari', serif" font-size="10" font-weight="400" fill="#6B6560" letter-spacing="1">मन काव्य</text>
+</svg>
