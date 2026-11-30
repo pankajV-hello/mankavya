@@ -65,4 +65,9 @@ export const api = {
   adminCycles:   ()             => request('/admin/publishing-cycles'),
   adminCreateCycle: (data: object) => request('/admin/publishing-cycles', { method: 'POST', body: JSON.stringify(data) }),
   adminCreateAnthology: (data: object) => request('/admin/anthologies', { method: 'POST', body: JSON.stringify(data) }),
+
+  // User management
+  adminUser:         (id: string)             => request(`/admin/users/${id}`),
+  adminSetUserRole:  (id: string, role: string)       => request(`/admin/users/${id}/role`,   { method: 'PUT', body: JSON.stringify({ role }) }),
+  adminSetUserStatus:(id: string, is_active: boolean, reason?: string) => request(`/admin/users/${id}/status`, { method: 'PUT', body: JSON.stringify({ is_active, reason }) }),
 }

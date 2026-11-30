@@ -34,6 +34,7 @@ import AdminDashboard from './pages/admin/Dashboard'
 import ReviewPoems    from './pages/admin/ReviewPoems'
 import AdminPoets     from './pages/admin/Poets'
 import AdminCycles    from './pages/admin/Cycles'
+import UserActivity   from './pages/admin/UserActivity'
 
 function RequireAuth({ children }: { children: React.ReactNode }) {
   const { user, loading } = useAuth()
@@ -99,6 +100,7 @@ export default function App() {
           <Route path="/admin/poems"         element={<RequireAdmin><ReviewPoems /></RequireAdmin>} />
           <Route path="/admin/poets"         element={<RequireAdmin><AdminPoets /></RequireAdmin>} />
           <Route path="/admin/cycles"        element={<RequireAdmin><AdminCycles /></RequireAdmin>} />
+          <Route path="/admin/users/:id"     element={<RequireAdmin><UserActivity /></RequireAdmin>} />
 
           {/* Catch-all */}
           <Route path="*" element={<Navigate to="/" replace />} />
